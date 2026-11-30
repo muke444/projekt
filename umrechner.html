@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="umrechner.css">
+</head>
+<body>
+    <div class="sidebar">
+    <a class="back" href="index2.html">←Back</a>
+    <a href="index.html">Calculator</a>
+    <a href="shop.html">Shop</a>
+    <a href="support.html">Support</a>
+    <a class="settings" href="settings.html">Settings</a>
+    
+    </div>
+
+    <div class="main">
+       <div class="select1">
+        Eingabefeld
+        <br><input id="eingabe" placeholder="Wert eingeben" onclick="appendOperation()" class="select" type="number">
+        
+        <select class="select" id="einheit">
+            <option value="km-zu-meilen">Kilometer -> Meilen</option>
+            <option value="meilen-zu-km">Meilen -> Kilometer</option>
+            <option value="c-zu-f">Celsius -> Fahrenheit</option>
+            <option value="M-zu-Z">Meter -> Zoll</option>
+            <option value="Z-zu-M">Zoll -> Meter</option>
+        </select>
+
+        <p>Ergebnis <strong id="ergebnis">0</strong></p>
+       </div>  
+    </div>
+    <script>
+
+        const eingabeFeld = document.getElementById("eingabe");
+        const einheitAuswahl = document.getElementById("einheit");
+        const ergebnisAnzeige = document.getElementById("ergebnis");
+        
+        eingabeFeld.addEventListener("input", umrechnen);
+        einheitAuswahl.addEventListener("change", umrechnen);
+
+         function umrechnen() {
+            const wert = parseFloat(eingabeFeld.value);
+            const gewaelteEinheit = einheitAuswahl.value;
+
+            if (isNaN(wert)) {
+               ergebnisAnzeige.textContent = "0";
+               return; // Funktion hier abbrechen
+            }
+
+            let ergebnis = 0;
+
+            if (gewaelteEinheit === "km-zu-meilen") {
+                ergebnis = wert * 0.621271;
+            }
+
+            else if (gewaelteEinheit === "c-zu-f") {
+                ergebnis = (wert * 1.8) + 32;
+            }
+
+            else if(gewaelteEinheit === "meilen-zu-km") {
+                ergebnis = wert / 0.612371;
+            }
+
+            else if (gewaelteEinheit === "M-zu-Z") {
+                ergebnis = wert * 39.370
+            }
+
+            else if (gewaelteEinheit === "Z-zu-M") {
+                ergebnis = wert / 39.370
+            }
+
+            ergebnisAnzeige.textContent = ergebnis.toFixed(2);
+
+
+        
+         }
+
+
+    </script>
+</body>
+</html>

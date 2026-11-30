@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo-Liste</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+    <div class="sidebar">
+        <a class="back" href="index2.html">&larr;Back</a>
+        <a href="index.html">Calculator</a>
+        <a href="shop.html">Shop</a>
+        <a href="support.html">Support</a>
+        <a class="settings" href="settings.html">Settings</a>
+    </div>
+
+    <div class="main">
+        <h1>ToDo-Liste</h1>
+        <input id="todofield" placeholder="Bitte TODO eingeben">
+        <button onclick="addTodo()">Speichern</button>
+        <button onclick="deleteLast()">Löschen</button>
+        
+        <ul  id="todolist"></ul>
+    </div>
+
+    <script>
+        const todolist = document.getElementById("todolist");
+        const todofield = document.getElementById("todofield");
+
+        // Gespeicherte Todos beim Laden wiederherstellen
+        todolist.innerHTML = localStorage.getItem("meineTodos") || "";
+
+        function addTodo() {
+            if (todofield.value.trim() === "") return;
+
+            todolist.innerHTML += `<li onclick="toggleTodo(this)">${todofield.value}</li>`;
+            todofield.value = "";
+            saveTodos();
+        }
+
+        function toggleTodo(element) {
+            element.classList.toggle("erledigt");
+            saveTodos();
+        }
+
+        function saveTodos() {
+            localStorage.setItem("meineTodos", todolist.innerHTML);
+        }
+
+       function deleteLast() {
+    let container = document.getElementById("todolist");
+    if (container.firstElementChild) {
+        container.firstElementChild.remove();
+        saveTodos(); // Speichert den neuen Zustand im localStorage!
+    }
+}
+
+    </script>
+</body>
+</html>

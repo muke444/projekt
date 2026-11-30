@@ -1,0 +1,132 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    border-right: 2px solid #ddd;
+}
+
+.sidebar a {
+    color: #222;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover {
+    color: #008cff;
+    border: 1px solid #1C6EA4;
+}
+
+.meunu {
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.sidebar [aria-current] a {
+    background-color: #008cff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+
+body {
+    background-image: url(hintergrunf.png);
+}
+
+
+
+.französisch {
+    text-decoration: none !important;
+    color: black;
+    font-size: 30px;
+}
+
+.französisch2 {
+    text-decoration: none !important;
+    color: black;
+    font-size: 30px;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.duden {
+    align-items: flex-start;
+}
+
+
+.button-container {
+    display: flex;
+    flex-direction: column;    /* Stapelt Buttons und Text untereinander */
+    align-items: center;       /* Zentriert den gesamten Inhalt horizontal */
+    gap: 20px;                 /* Abstand zwischen den Zeilen (nach Wunsch anpassen) */
+    margin-left: 240px;
+    height: 100vh;
+}
+
+/* Neuer Block für die Buttons, damit sie nebeneinander bleiben */
+.button-container-row {
+    display: flex;
+    gap: 100px;                /* Dein ursprünglicher Abstand zwischen den Buttons */
+}
+
+.writing {
+    font-size: 35px;
+}
+
+table {
+    /* Verhindert, dass die Linien doppelt gezeichnet werden */
+    border-collapse: collapse; 
+}
+
+td {
+    /* Vergrößert den Abstand links und rechts (Spaltenabstand) */
+    padding-left: 40px;  
+    padding-right: 40px; 
+    
+    /* Vergrößert optional den Abstand nach oben und unten */
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Setzt eine Trennlinie rechts neben jede Zelle, außer der letzten */
+td:not(:last-child) {
+    border-right: 2px solid #1C6EA4; /* Farbe kannst du anpassen */
+}
+
+td {
+    /* Erhöhe diese Werte, um den Abstand zu vergrößern */
+    padding-left: 100px;  
+    padding-right: 100px; 
+    
+    /* Behält den Abstand nach oben und unten bei */
+    padding-top: 10px;
+    padding-bottom: 10px;
+    
+    /* Sorgt dafür, dass der Text in jeder Zelle mittig steht */
+    text-align: center; 
+}
+
+.sound {
+    cursor: pointer;
+}
+
+    

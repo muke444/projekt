@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+    <link rel="stylesheet" href="stopwatch.css">
+</head>
+<body>
+    <div class="sidebar">
+        <a class="back" href="index2.html">←Back</a>
+        <a href="index.html">Calculator</a>
+        <a href="shop.html">Shop</a>
+        <a href="support.html">Support</a>
+        <a aria-current="page" class="settings" href="settings.html">Settings</a>
+    </div>
+
+    <div class="container">
+         <h1 class="title">Timer</h1>
+
+         <hr>
+
+         <p class="timer" id="timer">60:00</p>
+
+         <div class="button-wraper">
+            <button class="start" id="start">Start</button>
+            <button class="stop" id="stop">Stop</button>
+            <button class="reset" id="reset">Reset</button>
+         </div>
+    </div>
+    <script>
+       const start = document.getElementById("start");
+const stop = document.getElementById("stop");
+const restart = document.getElementById("restart");
+const timer = document.getElementById("timer");
+
+let timeLeft = 3600;
+let interval;
+
+const updateTimer = () => {
+    // 1. Hier korrigiert: Math.floor und timeLeft richtig geschrieben
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    
+    // 2. Hier korrigiert: In die Funktion verschoben und Backticks ( ` ) statt ' genutzt!
+    timer.innerHTML = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+}
+
+const startTimer = () => {
+    // Verhindert, dass der Timer doppelt startet, wenn man mehrmals auf Start klickt
+    if (interval) clearInterval(interval); 
+
+    interval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+
+        if (timeLeft === 0) {
+            alert("Times up!");
+            timeLeft = 3600;
+            updateTimer();
+        }
+    }, 1000)
+}
+
+// 3. Hier korrigiert: interval kleingeschrieben
+const stopTimer = () => clearInterval(interval);
+
+const resetTimer = () => {
+    clearInterval(interval);
+    timeLeft = 3600;
+    updateTimer();
+}
+
+start.addEventListener("click", startTimer);
+stop.addEventListener("click", stopTimer);
+reset.addEventListener("click", resetTimer);
+
+       
+    </script>
+</body>
+</html>

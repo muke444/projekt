@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taschenrechner</title>
+    <link href="test.css" rel="stylesheet">
+    <script>
+        function appendOperation(opperation){
+            document.getElementById("resultArea").innerHTML += opperation
+        } 
+
+        function calculateResult (){
+            let container = document.getElementById("resultArea");
+            let result = eval(container.innerHTML);
+            container.innerHTML = result;
+        }
+
+        function deleteLast(){
+            let container = document.getElementById("resultArea");
+            container.innerHTML = container.innerHTML.slice(0, -1)
+        } 
+
+        function deleteAll(){
+            let container = document.getElementById("resultArea");
+            container.innerHTML = container.innerHTML.slice(0, -100000000)
+        } 
+    
+        
+    </script>
+</head>
+<body>
+    
+
+    <div id="resultArea">
+         
+    </div>
+
+     <div class="sidebar">
+    <a class="back" href="index2.html">←Back</a>
+    <a href="index.html">Calculator</a>
+    <a href="shop.html">Shop</a>
+    <a href="support.html">Support</a>
+    <a class="settings" href="settings.html">Settings</a>
+    <a href="umrechner.html">Converter</a>
+    </div>
+    <div>
+    
+    <table>
+        
+        
+       
+        <tr>
+            <td></td>
+            <td></td>
+            <td onclick="deleteAll()" class="gray">AC</td>
+            <td onclick="deleteLast()" class="orange">DEL</td>
+        </tr>
+        <tr>
+            <td onclick="appendOperation(7)">7</td>
+            <td onclick="appendOperation(8)">8</td>
+            <td onclick="appendOperation(9)">9</td>
+            <td onclick="appendOperation(' / ') "class="orange">:</td>
+        </tr>
+        <tr>
+            <td onclick="appendOperation(4)">4</td>
+            <td onclick="appendOperation(5)">5</td>
+            <td onclick="appendOperation(6)">6</td>
+            <td onclick="appendOperation(' * ')" class="orange">x</td>
+        </tr>
+         <tr>
+            <td onclick="appendOperation(1)">1</td>
+            <td onclick="appendOperation(2)">2</td>
+            <td onclick="appendOperation(3)">3</td>
+            <td onclick="appendOperation(' + ')" class="orange">+</td>
+        <tr>
+            <td onclick="appendOperation(0)">0</td>
+            <td onclick="appendOperation(' . ')">,</td>
+            <td onclick="calculateResult()" class="blue">=</td>
+            <td onclick="appendOperation(' - ')" class="orange">-</td>
+        </tr>
+        </tr>
+    </table>
+    
+</body>
+</html>

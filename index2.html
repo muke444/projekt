@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mainbord</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="clock" id="uhrzeit">00:00</div>
+
+    <div class="sidebar">
+    <h2 class="meunu">Menü</h2>
+    <a href="index.html">Calculator</a>
+    <a href="shop.html">Shop</a>
+    <a href="support.html">Support</a>
+    <a class="settings" href="settings.html">Settings</a>
+    <a onclick="alert('Diese Website funktioniert noch nicht, wir arbeiten dran')" class="neonvoid" href="neonvoid">●NeonVoid</a>
+    </div>
+
+     <div class="main">
+     <p class="Welcome">Welcome</p>
+     
+     <div class="buttons">
+
+    <a href="quick_note" class="note_button">
+      <h3 class="Quicknote">Quick Note</h3>
+    </a>
+
+    <a href="index.html" class="calc-button2">
+        <span>Calculator</span>
+        <span>Calculate simple Calculations</span>
+    </a>
+
+    <a href="audiopalyer.html" class="calc-button2">
+        <span>Audioplayer</span>
+        <span>Play your favourite audios</span>
+    </a>
+     <a href="timer.html" class="calc-button2">
+        <span>Stopwatch</span>
+        <span>Stop your activitys</span>
+     </a>
+
+     <a href="stopwatch2.html" class="calc-button2">
+        <span>Timer</span>
+        <span>Time your activitys</span>
+     </a>
+
+     <a href="duden.html" class="calc-button2">
+        <span>Duden</span>
+        <span>You are here right if you want to know words.</span>
+     </a>
+
+     <a href="todo.html" class="calc-button2">
+        <span>ToDo-List</span>
+        <span>Plan your day</span>
+     </a>
+
+     <a href="umrechner.html" class="calc-button2">
+        <span>Converter</span>
+        <span>Convert your Calculations</span>
+     </a>
+
+     <footer>
+        <button id="topBtn" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 20px; right: 20px;">
+  ↑
+</button>
+     </footer>
+</div>
+    </div>
+    <script>
+   const topBtn = document.getElementById("topBtn");
+
+  // Prüft bei jedem Scrollen, wie weit man unten ist
+  window.onscroll = function() {
+    if (document.documentElement.scrollTop > 100) {
+      topBtn.style.display = "block"; // Button anzeigen
+    } else {
+      topBtn.style.display = "none";  // Button wieder verstecken
+    }
+  };
+
+  // Sanft nach oben scrollen
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+    function alert() {
+        alert("Diese Website funktioniert noch nicht, wir arbeiten dran")
+    }
+    
+       function zeigeUhrzeit() {
+    const jetzt = new Date();
+    
+    // Hier werden die Sekunden weggelassen:
+    const optionen = { hour: '2-digit', minute: '2-digit' };
+    const zeitString = jetzt.toLocaleTimeString('de-DE', optionen);
+    
+    document.getElementById('uhrzeit').textContent = zeitString;
+}
+
+zeigeUhrzeit();
+// Das Intervall kann auf 1000 (1 Sekunde) bleiben, damit die Minute 
+// exakt umspringt, sobald sie sich ändert.
+setInterval(zeigeUhrzeit, 1000); 
+
+
+ 
+    </script>
+
+    
+
+    
+</body>
+</html>

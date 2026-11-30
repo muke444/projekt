@@ -1,0 +1,180 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    border-right: 2px solid #ddd;
+}
+
+.sidebar a {
+    color: #222;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover {
+    color: #008cff;
+    border: 1px solid #1C6EA4;
+}
+
+.meunu {
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.sidebar [aria-current] a {
+    background-color: #008cff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+body {
+    background-image: url(hintergrunf.png);
+}
+
+.main {
+    margin-left: 240px;
+    
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-image: url(hintergrunf.png);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #1e293b;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-right: 2px solid rgba(28, 110, 164, 0.2);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px 15px;
+  color: #222;
+  text-decoration: none;
+  font-size: 17px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.sidebar a:hover {
+  color: #1C6EA4;
+  background: rgba(28, 110, 164, 0.08);
+  border: 1px solid #1C6EA4;
+}
+
+.back {
+  font-weight: bold;
+  color: #1C6EA4 !important;
+  border-bottom: 2px solid #1C6EA4 !important;
+  border-radius: 0 !important;
+  margin-bottom: 10px;
+}
+
+/* --- HAUPTBEREICH --- */
+.main {
+  margin-left: 240px;
+  padding: 40px;
+}
+
+.main h1 {
+  font-size: 32px;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+/* --- TABELLE & KALENDER --- */
+table {
+  border-collapse: separate;
+  border-spacing: 8px; /* Lücken zwischen den Zellen */
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(28, 110, 164, 0.2);
+}
+
+/* Wochentage (.day) */
+.day {
+  width: 65px;
+  padding: 12px 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: #1C6EA4;
+  border-bottom: 2px solid #1C6EA4;
+}
+
+/* Zahlen (.date) */
+.date {
+  width: 65px;
+  height: 65px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 17px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(28, 110, 164, 0.25);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.date:hover {
+  background: #1C6EA4;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(28, 110, 164, 0.3);
+}
+
+.date2 {
+  width: 65px;
+  height: 65px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 17px;
+  font-weight: 500;
+  background: rgba(171, 181, 209, 0.85);
+  border: 1px solid rgba(28, 110, 164, 0.25);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}

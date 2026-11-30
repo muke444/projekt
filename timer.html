@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Stoppuhr</title>
+    <link rel="stylesheet" href="timer.css">
+</head>
+<body>
+
+    <div class="sidebar">
+    <a class="back" href="index2.html">←Back</a>
+    <a href="index.html">Calculator</a>
+    <a href="shop.html">Shop</a>
+    <a href="support.html">Support</a>
+    <a class="settings" href="settings.html">Settings</a>
+    <a onclick="alert('Diese Website funktioniert noch nicht, wir arbeiten dran')" class="neonvoid" href="neonvoid">●NeonVoid</a>
+    </div>
+
+    <div class="main">
+        <h1>Timer</h1>
+
+   <h1 id="timer" class="timer">00.00</h1>
+
+   
+
+    <div class="button-container">
+    <button onclick="startTimer()">Start</button>
+    <button  onclick="stopTimer()">Stopp</button>
+    <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    </div>
+
+   
+
+    <script>
+        let startZeit = 0;
+        let vergangeneZeit = 0;
+        let interval = null;
+
+        function startTimer() {
+            if (interval !== null) return;
+
+            startZeit = Date.now() - vergangeneZeit;
+
+            interval = setInterval(() => {
+                vergangeneZeit = Date.now() - startZeit;
+
+                document.getElementById("timer").innerHTML =
+                    (vergangeneZeit / 1000).toFixed(2)
+            }, 100);
+        }
+
+        function stopTimer() {
+            clearInterval(interval);
+            interval = null;
+        }
+
+        function resetTimer() {
+    stopTimer();
+    vergangeneZeit = 0;
+    // Ändere diese Zeile hier:
+    document.getElementById("timer").innerHTML = "0.00";
+}
+    </script>
+
+</body>
+</html>

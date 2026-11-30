@@ -1,0 +1,82 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    border-right: 2px solid #ddd;
+}
+
+.sidebar a {
+    color: #222;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover {
+    color: #008cff;
+    border: 1px solid #1C6EA4;
+}
+
+.meunu {
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.sidebar [aria-current] a {
+    background-color: #008cff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+.button-container {
+  margin-left: 240px;
+  margin-bottom: 3000px;  
+  display: flex;
+  justify-content: center; /* Horizontal zentrieren */
+  align-items: flex-start;  /* Oben ausrichten */
+  height: 100vh;
+  
+}
+
+body {
+    background-image: url(hintergrunf.png);
+}
+
+.button-container {
+  display: flex;
+  gap: 100px;
+  
+  
+}
+
+.französisch {
+    text-decoration: none !important;
+    color: black;
+    font-size: 30px;
+}
+
+td {
+    width: 25%;
+    text-align: center;
+    font-size: 28px;
+   
+}

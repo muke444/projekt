@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #080f1e;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.login-box {
+    background: #111d33;
+    padding: 35px;
+    border: 1px solid #1e3a60;
+    border-radius: 18px;
+    width: 340px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,130,255,0.15);
+}
+
+h2 {
+    color: #4da6ff;
+    margin-bottom: 25px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 14px 0;
+    background: #0b1629;
+    color: white;
+    border: 1px solid #25466e;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #258bff;
+    box-shadow: 0 0 10px rgba(37,139,255,0.3);
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #1677e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #3695ff;
+    box-shadow: 0 0 15px rgba(22,119,232,0.5);
+}
+
+.operator-button {
+    background: #263d60;
+    border: 1px solid #398fff;
+}
+
+.operator-button:hover {
+    background: #315987;
+}
+
+.hidden {
+    display: none;
+}
+
+.switch {
+    cursor: pointer;
+    color: #55aaff;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.switch:hover {
+    color: #91caff;
+    text-decoration: underline;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #25466e;
+    margin: 22px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <!-- NORMALER LOGIN -->
+    <div id="loginForm">
+
+        <h2>Anmelden</h2>
+
+        <input id="loginUsername"
+               placeholder="Benutzername">
+
+        <input id="loginPassword"
+               type="password"
+               placeholder="Passwort">
+
+        <button onclick="login()">Login</button>
+
+        <p class="switch" onclick="showRegister()">
+            Noch kein Konto? Registrieren
+        </p>
+
+        <hr>
+
+        <button class="operator-button"
+                onclick="showOperator()">
+            Operator Login
+        </button>
+
+    </div>
+
+
+    <!-- REGISTRIERUNG -->
+    <div id="registerForm" class="hidden">
+
+        <h2>Konto erstellen</h2>
+
+        <input id="registerName"
+               placeholder="Dein Name">
+
+        <input id="registerUsername"
+               placeholder="Benutzername">
+
+        <input id="registerPassword"
+               type="password"
+               placeholder="Passwort">
+
+        <button onclick="register()">Registrieren</button>
+
+        <p class="switch" onclick="showLogin()">
+            Zurück zum Login
+        </p>
+
+    </div>
+
+
+    <!-- OPERATOR LOGIN -->
+    <div id="operatorForm" class="hidden">
+
+        <h2>Operator Login</h2>
+
+        <input id="operatorUsername"
+               placeholder="Operator Benutzername">
+
+        <input id="operatorPassword"
+               type="password"
+               placeholder="Operator Passwort">
+
+        <button onclick="operatorLogin()">
+            Als Operator anmelden
+        </button>
+
+        <p class="switch" onclick="showLogin()">
+            Zurück zum normalen Login
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ==================================
+// OPERATOR ZUGANGSDATEN
+// HIER DEINE EIGENEN DATEN EINTRAGEN
+// ==================================
+
+const OPERATOR_USERNAME = "Mathias";
+const OPERATOR_PASSWORD = "1234";
+
+
+// ==================================
+// PASSWORT HASHING
+// ==================================
+
+async function hashPassword(password, salt) {
+
+    const encoder = new TextEncoder();
+
+    const key = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+    );
+
+    const hash = await crypto.subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            salt: encoder.encode(salt),
+            iterations: 600000,
+            hash: "SHA-256"
+        },
+        key,
+        256
+    );
+
+    return Array.from(new Uint8Array(hash))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+
+// ==================================
+// REGISTRIERUNG
+// ==================================
+
+async function register() {
+
+    const name = document.getElementById("registerName").value.trim();
+    const username = document.getElementById("registerUsername").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    if (!name || !username || !password) {
+        alert("Bitte alle Felder ausfüllen!");
+        return;
+    }
+
+    if (password.length < 8) {
+        alert("Das Passwort muss mindestens 8 Zeichen haben!");
+        return;
+    }
+
+    const users = JSON.parse(localStorage.getItem("users") || "{}");
+
+    if (users[username.toLowerCase()]) {
+        alert("Benutzername bereits vergeben!");
+        return;
+    }
+
+    const salt = crypto.randomUUID();
+    const hash = await hashPassword(password, salt);
+
+    users[username.toLowerCase()] = {
+        name: name,
+        username: username,
+        salt: salt,
+        passwordHash: hash
+    };
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Konto erfolgreich erstellt!");
+
+    document.getElementById("registerPassword").value = "";
+
+    showLogin();
+}
+
+
+// ==================================
+// NORMALER LOGIN
+// ==================================
+
+async function login() {
+
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const users = JSON.parse(localStorage.getItem("users") || "{}");
+
+    const user = users[username.toLowerCase()];
+
+    if (!user) {
+        alert("Benutzername oder Passwort falsch!");
+        return;
+    }
+
+    const hash = await hashPassword(password, user.salt);
+
+    if (hash === user.passwordHash) {
+
+        sessionStorage.setItem("loggedInUser", user.username);
+        sessionStorage.setItem("loggedInName", user.name);
+        sessionStorage.setItem("userRole", "user");
+
+        window.location.href = "index2.html";
+
+    } else {
+        alert("Benutzername oder Passwort falsch!");
+    }
+}
+
+
+// ==================================
+// OPERATOR LOGIN
+// ==================================
+
+function operatorLogin() {
+
+    const username = document.getElementById("operatorUsername").value;
+    const password = document.getElementById("operatorPassword").value;
+
+    if (
+        username === OPERATOR_USERNAME &&
+        password === OPERATOR_PASSWORD
+    ) {
+
+        sessionStorage.setItem("userRole", "operator");
+        sessionStorage.setItem("loggedInUser", username);
+
+        window.location.href = "operator.html";
+
+    } else {
+        alert("Operator Zugangsdaten falsch!");
+    }
+}
+
+
+// ==================================
+// FORMULARE WECHSELN
+// ==================================
+
+function showOperator() {
+
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("operatorForm").classList.remove("hidden");
+}
+
+function showRegister() {
+
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("operatorForm").classList.add("hidden");
+    document.getElementById("registerForm").classList.remove("hidden");
+}
+
+function showLogin() {
+
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("operatorForm").classList.add("hidden");
+    document.getElementById("loginForm").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>

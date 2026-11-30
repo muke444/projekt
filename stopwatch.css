@@ -1,0 +1,117 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    border-right: 2px solid #ddd;
+}
+
+.sidebar a {
+    color: #222;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover {
+    color: #008cff;
+    border: 1px solid #1C6EA4;
+}
+
+.meunu {
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.neonvoid {
+    
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    font-size: 30px;
+    border: none  !important;
+    background: linear-gradient(to right, #000000, #82a73a, #bfff00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 10vh
+}
+
+body {
+    background-image: url(hintergrunf.png);
+}
+
+
+.container {
+
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;     /* Schiebt es horizontal in die Mitte */
+    height: 100vh;           /* Ändere min-height testweise auf festes height */
+    margin: 0;               /* Entfernt störende Außenabstände */
+    box-sizing: border-box;
+}
+
+.timer {
+    font-size: 7rem;      /* Macht die Schrift deutlich größer (Standard ist ca. 1.5rem bis 2rem) */
+    font-weight: bold;    /* Macht die Zahl schön fett */
+    margin: 20px 0; 
+    font-family: "Black Ops One", system-ui;
+    font-weight: 400;
+    font-style: normal; 
+    gap: 1px;     
+}
+
+.title {
+    margin-bottom: -64px;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.start,.stop,.reset {
+     border: 5px solid #1C6EA4;
+border-radius: 40px 40px 40px 40px;       /* 8px sorgt für eine leicht abgerundete, moderne Ecke */
+    
+    /* WICHTIG: Damit die Rundung gut aussieht, brauchen die Buttons Innenabstand (Padding) */
+    padding: 10px 20px;          /* 10px oben/unten, 20px links/rechts */
+    
+    /* Optionale Verschönerungen für einen modernen Look: */
+    border: 1px solid #ccc;      /* Ein dezenterer, dünnerer Rahmen */
+    background-color: #ffffff;   /* Weißer Hintergrund */
+    cursor: pointer;             /* Der Mauszeiger wird beim Drüberfahren zur Hand */
+    font-size: 1rem;             /* Angemessene Schriftgröße */
+    transition: background 0.2s; /* Macht den Effekt beim Drüberfahren geschmeidig */
+
+    background-color: #e0e5ec;
+    color: #44516b;
+    box-shadow: inset 6px 6px 10px #a3b1c6;
+                inset: -6px -6px 10px #fff;
+}
+
+.start:active,.stop:active,.reset:active {
+    background-color: #000000;
+    
+
+}
+
+
+

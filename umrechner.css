@@ -1,0 +1,101 @@
+
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    border-right: 2px solid #ddd;
+}
+
+.sidebar a {
+    color: #222;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover {
+    color: #008cff;
+    border: 1px solid #1C6EA4;
+}
+
+.meunu {
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.sidebar [aria-current] a {
+    background-color: #008cff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+.main {
+    margin-left: 240px;
+    margin-bottom: 3000px;
+}
+
+body {
+    background-image: url(hintergrunf.png)
+}
+
+input {
+  display: block;       /* Sorgt dafür, dass Labels und Felder untereinander stehen */
+  margin-bottom: 20px;  /* Erzeugt eine Lücke von 20 Pixeln nach unten */
+}
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center; /* Exakt horizontale Mitte */
+  align-items: center;     /* Exakt vertikale Mitte */
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+}
+
+.main {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  color: #008cff;
+}
+
+.select1 {
+  padding: 30px;
+  font-size: 30px;
+  border: 3px solid #008cff;
+  border-top: 3px solid #1C6EA4;
+}
+
+
+
+

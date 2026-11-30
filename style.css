@@ -1,0 +1,224 @@
+body {
+    background-image: url(hintergrunf.png);
+}
+
+.settings {
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.Welcome {
+    font-size: 50px;
+}
+
+p {
+    font-size: 10px;
+}
+
+
+
+
+
+
+
+
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    border-right: 2px solid #ddd;
+}
+
+.sidebar a {
+    color: #222;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover {
+    color: #008cff;
+    border: 1px solid #1C6EA4;
+}
+
+.meunu {
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.sidebar [aria-current] a {
+    background-color: #008cff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+.main {
+    margin-left: 240px;
+    margin-bottom: 3000px;
+}
+
+.calc-button2 {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: 15px;
+    gap: 0;
+
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.calc-button2 span:first-child {
+    margin-right: 100px;
+}
+
+.calc-button2 span:last-child {
+    color: gray;
+}
+
+.calc-button2 {
+    border: 5px solid #1C6EA4;
+
+}
+
+body.dark-mode {
+    background-color: #101722 !important;
+    color: white !important;
+}
+
+body.dark-mode .sidebar {
+    background-color: #172538 !important;
+}
+
+body.dark-mode .sidebar a,
+body.dark-mode .sidebar h2 {
+    color: white !important;
+}
+
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.calc-button,
+.audio-button {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: black;
+    padding: 15px;
+}
+
+.neonvoid {
+    
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    font-size: 30px;
+    border: none  !important;
+    background: linear-gradient(to right, #000000, #82a73a, #bfff00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 10vh
+}
+
+#uhrzeit {
+    position: absolute;
+    top: 20px;     /* Abstand von oben */
+    right: 20px;   /* Abstand von rechts */
+    font-size: 8vh;
+}
+
+.clock {
+    font-family: "Grandstander", cursive;
+    font-optical-sizing: auto;
+    font-weight: weight;
+     font-style: normal;
+}
+
+.timer {
+    size: 12vh;
+}
+
+.abmelden {
+        padding: 8px 16px;
+    font-size: 13px;
+  font-weight: 600;
+  color: #475569;              /* Dezentes Dunkelgrau */
+  background: transparent;
+  border: 1.5px solid #080808; /* Schlichter grauer Rahmen */
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Wird beim Drüberfahren dezent rot */
+.abmelden:hover {
+  color: #dc2626;
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.calc-button {
+  display: flex;
+  flex-direction: column;  /* Setzt Titel & Beschreibung untereinander */
+  align-items: flex-start;
+  width: 50%;              /* Macht die Felder halb so breit (anpassbar, z. B. 450px) */
+  max-width: 500px;        /* Verhindert, dass sie auf großen Bildschirmen zu breit werden */
+  padding: 10px 15px;      /* Etwas kompakterer Innenabstand */
+  margin-bottom: 12px;     /* Abstand zwischen den einzelnen Buttons */
+  border: 4px solid #1C6EA4;
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.calc-button span:first-child {
+  font-weight: bold;
+  margin-bottom: 4px;      /* Kleiner Abstand nach unten (ersetzt margin-right: 100px) */
+}
+
+.calc-button span:last-child {
+  color: gray;
+  font-size: 0.9em;
+}
+
+.note_button {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: 15px;
+    gap: 0;
+
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    padding-bottom: 100px;
+    border: 5px solid #1C6EA4;
+}
+
+.quicknote {
+    
+}

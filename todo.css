@@ -1,0 +1,122 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    border-right: 2px solid #ddd;
+}
+
+.sidebar a {
+    color: #222;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover {
+    color: #008cff;
+    border: 1px solid #1C6EA4;
+}
+
+.meunu {
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.back {
+    font-size: 100vh;
+    border-bottom: 2px solid #1C6EA4;
+}
+
+.sidebar [aria-current] a {
+    background-color: #008cff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+.main {
+    margin-left: 240px;
+    margin-bottom: 3000px;
+}
+
+.erledigt {
+    text-decoration: line-through;
+    color: gray;
+}
+
+li {
+    cursor: pointer;
+}
+
+button {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* 1. Button: Speichern (Dunkel) */
+button:first-of-type {
+  background: #0f172a;
+  color: #ffffff;
+  border: 1.5px solid #0f172a;
+}
+button:first-of-type:hover {
+  background: #334155;
+}
+
+/* 2. Button: Löschen (Rahmen) */
+button:last-of-type {
+  background: transparent;
+  color: #0f172a;
+  border: 1.5px solid #0f172a;
+}
+button:last-of-type:hover {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+input {
+  padding: 8px 14px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+/* Beim Anklicken (Fokus) wird der Rahmen schwarz wie bei den Buttons */
+input:focus {
+  border-color: #0f172a;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Zentriert vertikal (oben/unten) */
+  align-items: center;     /* Zentriert horizontal (links/rechts) */
+  min-height: 100vh;       /* Nutzt die volle Bildschirmhöhe */
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  display: flex;
+  gap: 8px;           /* Abstand zwischen Input und Buttons */
+  margin-bottom: 16px;
+}
+
+body {
+    background-image: url(hintergrunf.png);
+}
+
